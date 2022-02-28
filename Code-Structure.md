@@ -5,8 +5,8 @@ I decided to do this as a shared project that the other projects reference so th
 Within PlanetbaseModUtilities, the helpers are primarily extension methods for ease of development so that Planetbase objects can be acted upon directly without having to reference the helper itself. They all use the generic utility methods within CoreUtils so as to abstract all the direct reflection calls. For example:
 
 ### Original code
-The original `getCategory() method is private so if we have an instance of `Module` we can't easily get its `Category`
-```
+The original `getCategory()` method is private so if we have an instance of `Module` we can't easily get its `Category`
+```csharp
 public class Module : Buildable
 {
 	private Module.Category getCategory()
@@ -18,7 +18,7 @@ public class Module : Buildable
 
 ### BuildableUtils class
 Helper, styled as an extension method, which uses the generic `InvokeMethod` helper in CoreUtils. This keeps the extension method clean.
-```
+```csharp
 public static class BuildableUtils
 {
 	public static Module.Category GetCategory(this Module module) 
@@ -30,7 +30,7 @@ public static class BuildableUtils
 
 ### CoreUtils class
 'InvokeMethod' helper which handles the binding flags, casts and reflection. Overrides of `InvokeMethod` handle different combinations of flags etc, depending on the Types passed.
-```
+```csharp
 public static class CoreUtils
 {
 	public static V InvokeMethod<U, V>(string methodName, U containingInstance, params object[] parameters)
@@ -44,7 +44,7 @@ public static class CoreUtils
 ### Finally
 We can now very easily use the original method, almost as if it were public in the first place.
 
-```
+```csharp
 var module = new Module();
 
 // With the helper utils
