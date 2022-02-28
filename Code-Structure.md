@@ -4,7 +4,8 @@ I decided to do this as a shared project that the other projects reference so th
 
 Within PlanetbaseModUtilities, the helpers are primarily extension methods for ease of development so that Planetbase objects can be acted upon directly without having to reference the helper itself. They all use the generic utility methods within CoreUtils so as to abstract all the direct reflection calls. For example:
 
-### Original code
+##Sample Structure
+#### Original code
 The original `getCategory()` method is private so if we have an instance of `Module` we can't easily get its `Category`
 ```csharp
 public class Module : Buildable
@@ -16,7 +17,7 @@ public class Module : Buildable
 }
 ```
 
-### BuildableUtils class
+#### BuildableUtils class
 Helper, styled as an extension method, which uses the generic `InvokeMethod` helper in CoreUtils. This keeps the extension method clean. The list of extension methods is expanded as and when writing a mod requires access to an inaccessible member, but they all follow the same simple format and are almost all single lines:
 ```csharp
 public static class BuildableUtils
@@ -28,7 +29,7 @@ public static class BuildableUtils
 }
 ```
 
-### CoreUtils class
+#### CoreUtils class
 'InvokeMethod' helper which handles the binding flags, casts and reflection. Overrides of `InvokeMethod` handle different combinations of flags etc, depending on the Types passed. There are `GetMember` and `SetMember` methods with respective overrides also for accessing fields and properties.
 ```csharp
 public static class CoreUtils
@@ -41,7 +42,7 @@ public static class CoreUtils
 }
 ```
 
-### Finally
+#### Finally
 We can now very easily use the original method, almost as if it were public in the first place.
 
 ```csharp
