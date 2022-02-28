@@ -4,7 +4,7 @@ I decided to do this as a shared project that the other projects reference so th
 
 Within PlanetbaseModUtilities, the helpers are primarily extension methods for ease of development so that Planetbase objects can be acted upon directly without having to reference the helper itself. They all use the generic utility methods within CoreUtils so as to abstract all the direct reflection calls. For example:
 
-##Sample Structure
+## Sample Structure
 #### Original code
 The original `getCategory()` method is private so if we have an instance of `Module` we can't easily get its `Category`
 ```csharp
