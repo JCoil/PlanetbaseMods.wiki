@@ -57,4 +57,4 @@ var categoryWithout = (Module.Category)module.GetType().GetMethod("getCategory",
 
 This structure required a bit more work up front to create the generics and extensions, but I find it much easier and cleaner to keep all of the reflection etc. abstracted out of the working mod code. It also means you don't have to write the above `GetType().GetField(...)` over and over every time you want to retrieve a single member.
 
-
+Of course, it is still possible to do the reflection directly (or use the CoreUtils methods), but I try to avoid doing this for thoroughness.
