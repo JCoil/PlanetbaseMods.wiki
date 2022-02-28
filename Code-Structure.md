@@ -8,7 +8,7 @@ Within PlanetbaseModUtilities, the helpers are primarily extension methods for e
 #### Original code
 The original `getCategory()` method is private so if we have an instance of `Module` we can't easily get its `Category`
 ```csharp
-public class Module : Buildable
+public class Module : Construction
 {
 	private Module.Category getCategory()
 	{
