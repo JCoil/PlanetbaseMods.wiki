@@ -55,6 +55,6 @@ var categoryWith = module.GetCategory();
 var categoryWithout = (Module.Category)module.GetType().GetMethod("getCategory", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(module);
 ```
 
-This structure required a bit more work up front to create the generics and extensions, but I find it much easier and cleaner to keep all of the reflection etc. abstracted out of the working mod code. It also means you don't have to write the above `GetType().GetField(...)` over and over every time you want to retreive a single member.
+This structure required a bit more work up front to create the generics and extensions, but I find it much easier and cleaner to keep all of the reflection etc. abstracted out of the working mod code. It also means you don't have to write the above `GetType().GetField(...)` over and over every time you want to retrieve a single member.
 
 
