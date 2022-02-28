@@ -30,7 +30,7 @@ public static class BuildableUtils
 ```
 
 #### CoreUtils class
-'InvokeMethod' helper which handles the binding flags, casts and reflection. Overrides of `InvokeMethod` handle different combinations of flags etc, depending on the Types passed. There are `GetMember` and `SetMember` methods with respective overrides also for accessing fields and properties.
+'InvokeMethod' helper which handles the binding flags, casts and reflection. Overrides of `InvokeMethod` handle different combinations of flags etc, depending on the Types passed. There are `GetMember` and `SetMember` methods with respective overrides also for accessing fields and properties (And a `GetEnumValue` which is a real doozy)
 ```csharp
 public static class CoreUtils
 {
